@@ -107,8 +107,9 @@ def compare_algorithms(name, signal):
     print(f"{'Кількість множень':<28} | {mults_dft:<15} | {mults_fft:<15}")
     print(f"{'Всього операцій':<28} | {adds_dft + mults_dft:<15} | {adds_fft + mults_fft:<15}")
 
-    speedup_ops = (adds_dft + mults_dft) / (adds_fft + mults_fft)
-    print(f"\nВиграш за кількістю операцій: у {speedup_ops:.2f} раза")
+    print(f"Виграш за кількістю додавань: у {adds_dft / adds_fft:.2f} раза")
+    print(f"Виграш за кількістю множень:  у {mults_dft / mults_fft:.2f} раза")
+    print(f"Виграш за часом виконання:    у {t_dft / t_fft:.2f} раза")
 
 
 def main():
